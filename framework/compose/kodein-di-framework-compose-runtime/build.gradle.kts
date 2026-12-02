@@ -7,6 +7,7 @@ plugins {
 kotlin.kodein {
     jsEnv()
     allComposeRuntime()
+    linuxArm64()
 
     common.mainDependencies {
         implementation(libs.jetbrains.compose.runtime)
