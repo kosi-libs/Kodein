@@ -100,7 +100,7 @@ public interface DI : DIAware {
             if (cachedHashCode == 0) {
                 cachedHashCode = contextType.hashCode()
                 cachedHashCode = 31 * cachedHashCode + argType.hashCode()
-                cachedHashCode = 29 * type.hashCode()
+                cachedHashCode = 29 * cachedHashCode + type.hashCode()
                 cachedHashCode = 23 * cachedHashCode + (tag?.hashCode() ?: 0)
             }
             return cachedHashCode
