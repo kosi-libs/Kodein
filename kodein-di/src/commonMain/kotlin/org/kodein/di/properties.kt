@@ -19,9 +19,10 @@ public class DITrigger {
     public val properties: MutableList<Lazy<*>> = ArrayList()
 
     /**
-     * Trigger retrieval of all properties that are registered in [properties].
+     * Trigger retrieval of all properties registered in [properties] when this call starts.
+     * Properties registered during retrieval will be included on the next call.
      */
-    public fun trigger(): Unit = properties.forEach { it.value }
+    public fun trigger(): Unit = properties.toList().forEach { it.value }
 
 }
 

@@ -95,5 +95,26 @@ class Tests_12_Trigger {
         assertTrue(created)
     }
 
+    @Test
+    fun test_04_NestedPropertyRegistration() {
+        val trigger = DITrigger()
+        var created = false
+        val triggered = DI {
+            bindSingleton { created = true; Person("Salomon") }
+        }.on(trigger = trigger)
+
+        val nested by triggered.newInstance {
+            object {
+                val person: Person by triggered.instance()
+            }
+        }
+
+        trigger.trigger()
+        assertFalse(created)
+
+        trigger.trigger()
+        assertTrue(created)
+        assertEquals("Salomon", nested.person.name)
+    }
 
 }
